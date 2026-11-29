@@ -153,14 +153,35 @@
 
       <!-- TABLA TIPO NOAA DE DÍAS DEL MES -->
       <div class="overflow-x-auto no-scrollbar">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-3">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-            <i data-feather="file-text" class="w-4 h-4 text-sky-500"></i> Registro Diario Detallado (Estilo Informe NOAA)
-          </h4>
-          <a href="historico_diario.xlsx" download class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-sm transition">
-            <i data-feather="download" class="w-3.5 h-3.5"></i> Descargar Registro en Excel (XLSX)
-          </a>
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 mb-4 bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700/80">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+              <i data-feather="file-text" class="w-4 h-4 text-sky-500"></i> Registro Diario Detallado (Estilo Informe NOAA)
+            </h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">Descarga el balance diario del mes actual o selecciona informes mensuales y anuales anteriores.</p>
+          </div>
+
+          <!-- Botones y Selector de Descarga de Informes -->
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Botón directo del mes en curso -->
+            <a id="btn-descarga-mes-actual" href="historico_diario.xlsx" download class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-sm transition">
+              <i data-feather="download" class="w-3.5 h-3.5"></i> <span id="label-btn-mes-actual">Descargar Mes Actual (XLSX)</span>
+            </a>
+
+            <!-- Selector desplegable de archivo histórico -->
+            <div class="flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 shadow-sm">
+              <i data-feather="archive" class="w-3.5 h-3.5 text-sky-500"></i>
+              <label for="select-informes-historicos" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Archivo:</label>
+              <select id="select-informes-historicos" class="bg-transparent text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer">
+                <option value="historico_diario.xlsx">Histórico General Completo</option>
+              </select>
+              <button id="btn-descargar-archivo" class="p-1 rounded bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 transition" title="Descargar informe seleccionado">
+                <i data-feather="download" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
         </div>
+
         <table class="w-full text-xs text-left">
           <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-700">
             <tr>
@@ -173,12 +194,13 @@
               <th class="p-2.5">Presión Rel (hPa)</th>
               <th class="p-2.5">Viento Máx (km/h)</th>
               <th class="p-2.5">Ráfaga Máx (km/h)</th>
+              <th class="p-2.5">Dir Ráfaga</th>
               <th class="p-2.5">Lluvia (mm)</th>
             </tr>
           </thead>
           <tbody id="tabla-historico-body" class="divide-y divide-slate-100 dark:divide-slate-700/40 text-slate-700 dark:text-slate-200 font-medium">
             <tr>
-              <td colspan="10" class="p-4 text-center text-slate-400">Cargando datos climáticos...</td>
+              <td colspan="11" class="p-4 text-center text-slate-400">Cargando datos climáticos...</td>
             </tr>
           </tbody>
         </table>
@@ -263,10 +285,20 @@
       const fechaBase = (filas && filas.length > 0) ? filas[filas.length - 1].Fecha : new Date().toISOString().substring(0, 10);
       const partesF = fechaBase.split('-');
       const anioStr = partesF[0];
-      const mesStr = meses[parseInt(partesF[1], 10) - 1] || 'Noviembre';
+      const mesNum = parseInt(partesF[1], 10);
+      const mesStr = meses[mesNum - 1] || 'Noviembre';
+      const mesStrPad = String(mesNum).padStart(2, '0');
       const labelMes = document.getElementById('label-mes-actual');
       if (labelMes) {
         labelMes.innerText = `Resumen Climatológico Mensual - ${mesStr} ${anioStr}`;
+      }
+
+      // Configurar botón de descarga del mes actual
+      const btnMesAct = document.getElementById('btn-descarga-mes-actual');
+      const labelBtnMes = document.getElementById('label-btn-mes-actual');
+      if (btnMesAct && labelBtnMes) {
+        btnMesAct.href = `informes/${anioStr}/historico_${anioStr}_${mesStrPad}.xlsx`;
+        labelBtnMes.innerText = `Descargar ${mesStr} ${anioStr} (XLSX)`;
       }
 
       const tbody = document.getElementById('tabla-historico-body');
@@ -281,6 +313,7 @@
         const lluvia = parseFloat(f.Lluvia_Total) || 0;
         const pAbs = (f.Presion_Abs_Min && f.Presion_Abs_Max) ? `${f.Presion_Abs_Min} - ${f.Presion_Abs_Max}` : (f.Presion_Min && f.Presion_Max ? `${f.Presion_Min} - ${f.Presion_Max}` : '--');
         const pRel = (f.Presion_Rel_Min && f.Presion_Rel_Max) ? `${f.Presion_Rel_Min} - ${f.Presion_Rel_Max}` : '--';
+        const dirRaf = f.Rafaga_Dir ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono text-[11px] font-bold">${f.Rafaga_Dir}</span>` : '<span class="text-slate-400">--</span>';
         return `
           <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
             <td class="p-2.5 font-semibold text-sky-600 dark:text-sky-400">${f.Fecha}</td>
@@ -292,6 +325,7 @@
             <td class="p-2.5 text-slate-500 dark:text-slate-400">${pRel}</td>
             <td class="p-2.5 text-emerald-600 dark:text-emerald-400 font-semibold">${f.Viento_Max}</td>
             <td class="p-2.5 text-amber-500 font-semibold">${f.Rafaga_Max}</td>
+            <td class="p-2.5 text-center">${dirRaf}</td>
             <td class="p-2.5 font-bold ${lluvia > 0 ? 'text-blue-600 dark:text-blue-400 font-extrabold' : 'text-slate-400'}">${lluvia.toFixed(2)}</td>
           </tr>
         `;
@@ -419,9 +453,49 @@
       });
     }
 
+    async function cargarIndiceInformes() {
+      try {
+        const res = await fetch('informes_disponibles.json?t=' + Date.now());
+        if (!res.ok) return;
+        const informes = await res.json();
+        const select = document.getElementById('select-informes-historicos');
+        if (!select || !Array.isArray(informes)) return;
+
+        // Limpiar opciones previas
+        select.innerHTML = '<option value="historico_diario.xlsx">Histórico General Completo (XLSX)</option>';
+
+        informes.forEach(inf => {
+          const opt = document.createElement('option');
+          opt.value = inf.archivo;
+          const icono = inf.tipo === 'mes' ? '📅' : '📊';
+          opt.textContent = `${icono} ${inf.etiqueta} (${inf.dias} días)`;
+          select.appendChild(opt);
+        });
+
+        // Manejar botón de descarga del selector
+        const btnDescargar = document.getElementById('btn-descargar-archivo');
+        if (btnDescargar) {
+          btnDescargar.onclick = () => {
+            const val = select.value;
+            if (val) {
+              const a = document.createElement('a');
+              a.href = val;
+              a.download = val.split('/').pop();
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            }
+          };
+        }
+      } catch (e) {
+        console.warn("No se pudo cargar el índice de informes:", e);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       feather.replace();
       cargarHistorico();
+      cargarIndiceInformes();
     });
   </script>
 </body>

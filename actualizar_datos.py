@@ -217,6 +217,7 @@ def procesar_datos():
     pres_abs_hoy = []
     viento_max = 0.0
     rafaga_max = 0.0
+    rafaga_max_dir_deg = None
     lluvia_total = metric_act.get("precipTotal") or 0.0
 
     if data_hoy and "observations" in data_hoy:
@@ -244,6 +245,7 @@ def procesar_datos():
             g = m.get("windgustHigh") or m.get("windgustAvg") or 0.0
             if g > rafaga_max:
                 rafaga_max = g
+                rafaga_max_dir_deg = obs.get("winddirAvg") if obs.get("winddirAvg") is not None else obs.get("winddir")
             ll = m.get("precipTotal") or 0.0
             if ll > lluvia_total:
                 lluvia_total = ll
@@ -261,12 +263,16 @@ def procesar_datos():
 
     # Si hay resumen diario de la API, cotejar
     if data_resumen_dia and "observations" in data_resumen_dia and data_resumen_dia["observations"]:
-        dia_m = data_resumen_dia["observations"][0].get("metric", {})
+        dia_obs = data_resumen_dia["observations"][0]
+        dia_m = dia_obs.get("metric", {})
         temp_max_dia = dia_m.get("tempHigh") if dia_m.get("tempHigh") is not None else (max(temps_hoy) if temps_hoy else metric_act.get("temp"))
         temp_min_dia = dia_m.get("tempLow") if dia_m.get("tempLow") is not None else (min(temps_hoy) if temps_hoy else metric_act.get("temp"))
         temp_avg_dia = dia_m.get("tempAvg") if dia_m.get("tempAvg") is not None else (sum(temps_hoy)/len(temps_hoy) if temps_hoy else metric_act.get("temp"))
         viento_max = max(viento_max, dia_m.get("windspeedHigh") or 0.0)
-        rafaga_max = max(rafaga_max, dia_m.get("windgustHigh") or 0.0)
+        if (dia_m.get("windgustHigh") or 0.0) > rafaga_max:
+            rafaga_max = dia_m.get("windgustHigh")
+            if dia_obs.get("winddirAvg") is not None:
+                rafaga_max_dir_deg = dia_obs.get("winddirAvg")
         lluvia_total = max(lluvia_total, dia_m.get("precipTotal") or 0.0)
     else:
         temp_max_dia = max(temps_hoy) if temps_hoy else metric_act.get("temp")
@@ -281,6 +287,10 @@ def procesar_datos():
         if temp_min_dia is None or temp_cur < temp_min_dia:
             temp_min_dia = temp_cur
 
+    if (metric_act.get("windGust") or 0.0) > rafaga_max:
+        rafaga_max = metric_act.get("windGust")
+        rafaga_max_dir_deg = obs_actual.get("winddir")
+
     # Dirección del viento en texto cardinal
     def deg_to_compass(d):
         if d is None:
@@ -291,6 +301,7 @@ def procesar_datos():
 
     wind_deg = obs_actual.get("winddir")
     wind_cardinal = deg_to_compass(wind_deg)
+    rafaga_max_cardinal = deg_to_compass(rafaga_max_dir_deg) if rafaga_max_dir_deg is not None else wind_cardinal
 
     # Estructura limpia para datos_actuales.json
     salida_actual = {
@@ -341,6 +352,8 @@ def procesar_datos():
             "presion_abs_min": min(pres_abs_hoy) if pres_abs_hoy else p_abs_actual,
             "viento_maximo": round(viento_max, 1),
             "rafaga_maxima": round(rafaga_max, 1),
+            "rafaga_direccion_grados": rafaga_max_dir_deg,
+            "rafaga_direccion_cardinal": rafaga_max_cardinal,
             "lluvia_total": round(lluvia_total, 2)
         }
     }
@@ -368,20 +381,43 @@ def procesar_datos():
     # Actualizar o agregar registro al acumulativo CSV histórico (historico_diario.csv)
     path_csv = os.path.join(SCRIPT_DIR, "historico_diario.csv")
     path_xlsx = os.path.join(SCRIPT_DIR, "historico_diario.xlsx")
-    filas_actualizadas = actualizar_csv_historico(path_csv, ahora.strftime("%Y-%m-%d"), salida_actual, data_mes=data_mes)
+    filas_actualizadas = actualizar_csv_historico(path_csv, ahora.strftime("%Y-%m-%d"), salida_actual, data_mes=data_mes, data_7dias=data_7dias)
     actualizar_excel_historico(path_xlsx, filas_actualizadas)
+    generar_informes_historicos(filas_actualizadas, ahora)
 
     print("=== Proceso finalizado con éxito ===")
     return True
 
 
-def actualizar_csv_historico(csv_path, fecha_iso, datos, data_mes=None):
+def actualizar_csv_historico(csv_path, fecha_iso, datos, data_mes=None, data_7dias=None):
     """Guarda o actualiza la fila del día en un CSV permanente para los resúmenes mensuales/anuales."""
     campos = [
         "Fecha", "Temp_Max", "Temp_Min", "Temp_Media", "Humedad_Max", "Humedad_Min",
         "Presion_Abs_Max", "Presion_Abs_Min", "Presion_Rel_Max", "Presion_Rel_Min",
-        "Viento_Max", "Rafaga_Max", "Lluvia_Total"
+        "Viento_Max", "Rafaga_Max", "Rafaga_Dir", "Lluvia_Total"
     ]
+
+    def deg_to_compass(d):
+        if d is None or d == "":
+            return ""
+        try:
+            d = float(d)
+            dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
+            idx = int((d + 11.25) / 22.5) % 16
+            return dirs[idx]
+        except:
+            return ""
+
+    # Mapear ráfagas y direcciones observadas en series horarias recientes
+    rafaga_dirs_conocidas = {}
+    if data_7dias and "observations" in data_7dias:
+        for obs in data_7dias["observations"]:
+            f_str = obs.get("obsTimeLocal", "")[:10]
+            g = obs.get("metric", {}).get("windgustHigh") or 0.0
+            d = obs.get("winddirAvg")
+            if f_str and g > 0 and d is not None:
+                if f_str not in rafaga_dirs_conocidas or g > rafaga_dirs_conocidas[f_str]["gust"]:
+                    rafaga_dirs_conocidas[f_str] = {"gust": g, "dir": d}
     
     filas = {}
     if os.path.exists(csv_path):
@@ -398,6 +434,8 @@ def actualizar_csv_historico(csv_path, fecha_iso, datos, data_mes=None):
                         r["Presion_Abs_Min"] = p_abs_min
                         r["Presion_Rel_Max"] = calcular_presion_relativa(p_abs_max, t_med, STATION_ALTITUDE)
                         r["Presion_Rel_Min"] = calcular_presion_relativa(p_abs_min, t_med, STATION_ALTITUDE)
+                    if "Rafaga_Dir" not in r:
+                        r["Rafaga_Dir"] = ""
                     filas[r["Fecha"]] = r
         except Exception as e:
             print(f"[!] Error al leer CSV existente: {e}")
@@ -424,6 +462,15 @@ def actualizar_csv_historico(csv_path, fecha_iso, datos, data_mes=None):
             p_rel_max = calcular_presion_relativa(p_abs_max, t_avg or t_max or 20.0, STATION_ALTITUDE) if p_abs_max else None
             p_rel_min = calcular_presion_relativa(p_abs_min, t_avg or t_min or 20.0, STATION_ALTITUDE) if p_abs_min else None
 
+            # Obtener dirección de ráfaga: de la serie horaria si existe, o del winddirAvg diario, o conservar existente
+            dir_raf = ""
+            if f_str in rafaga_dirs_conocidas:
+                dir_raf = deg_to_compass(rafaga_dirs_conocidas[f_str]["dir"])
+            elif obs.get("winddirAvg") is not None:
+                dir_raf = deg_to_compass(obs.get("winddirAvg"))
+            elif f_str in filas and filas[f_str].get("Rafaga_Dir"):
+                dir_raf = filas[f_str]["Rafaga_Dir"]
+
             filas[f_str] = {
                 "Fecha": f_str,
                 "Temp_Max": round(t_max, 1) if t_max is not None else "",
@@ -437,11 +484,13 @@ def actualizar_csv_historico(csv_path, fecha_iso, datos, data_mes=None):
                 "Presion_Rel_Min": p_rel_min if p_rel_min is not None else "",
                 "Viento_Max": round(v_max, 1) if v_max is not None else 0.0,
                 "Rafaga_Max": round(r_max, 1) if r_max is not None else 0.0,
+                "Rafaga_Dir": dir_raf,
                 "Lluvia_Total": round(ll_tot, 2) if ll_tot is not None else 0.0
             }
 
     # Asegurar que el día de hoy tenga los extremos calculados en tiempo real
     ext = datos["extremos_hoy"]
+    dir_hoy = ext.get("rafaga_direccion_cardinal") or ""
     filas[fecha_iso] = {
         "Fecha": fecha_iso,
         "Temp_Max": ext["temperatura_max"],
@@ -455,6 +504,7 @@ def actualizar_csv_historico(csv_path, fecha_iso, datos, data_mes=None):
         "Presion_Rel_Min": ext.get("presion_rel_min", ext.get("presion_min")),
         "Viento_Max": ext["viento_maximo"],
         "Rafaga_Max": ext["rafaga_maxima"],
+        "Rafaga_Dir": dir_hoy,
         "Lluvia_Total": ext["lluvia_total"]
     }
 
@@ -470,7 +520,7 @@ def actualizar_csv_historico(csv_path, fecha_iso, datos, data_mes=None):
     return filas
 
 
-def actualizar_excel_historico(xlsx_path, filas):
+def actualizar_excel_historico(xlsx_path, filas, subtitulo=None):
     """Genera un archivo Excel (.xlsx) con formato institucional y fórmulas para abrir directamente en Microsoft Excel."""
     try:
         import openpyxl
@@ -482,13 +532,14 @@ def actualizar_excel_historico(xlsx_path, filas):
         ws.title = "Histórico Diario"
 
         # Título y Subtítulo
-        ws.merge_cells("A1:M1")
+        ws.merge_cells("A1:N1")
         ws["A1"] = f"Estación Meteorológica Automática — {STATION_NAME} ({STATION_ID})"
         ws["A1"].font = Font(name="Calibri", size=14, bold=True, color="1F4E78")
         ws["A1"].alignment = Alignment(horizontal="left", vertical="center")
 
-        ws.merge_cells("A2:M2")
-        ws["A2"] = f"Ubicación: {STATION_LOCATION} | Altitud: {int(STATION_ALTITUDE)} msnm | {STATION_HARDWARE} | Infomet Salta"
+        ws.merge_cells("A2:N2")
+        texto_sub = subtitulo or f"Ubicación: {STATION_LOCATION} | Altitud: {int(STATION_ALTITUDE)} msnm | {STATION_HARDWARE} | Infomet Salta"
+        ws["A2"] = texto_sub
         ws["A2"].font = Font(name="Calibri", size=10, italic=True, color="595959")
         ws["A2"].alignment = Alignment(horizontal="left", vertical="center")
 
@@ -506,6 +557,7 @@ def actualizar_excel_historico(xlsx_path, filas):
             ("Presion_Rel_Min", "Presión Rel Mín (hPa)"),
             ("Viento_Max", "Viento Máx (km/h)"),
             ("Rafaga_Max", "Ráfaga Máx (km/h)"),
+            ("Rafaga_Dir", "Dir Ráfaga"),
             ("Lluvia_Total", "Lluvia Total (mm)")
         ]
 
@@ -536,7 +588,7 @@ def actualizar_excel_historico(xlsx_path, filas):
                 cell.fill = fill
                 cell.border = thin_border
 
-                if clave == "Fecha":
+                if clave in ["Fecha", "Rafaga_Dir"]:
                     cell.value = str(val_raw)
                     cell.alignment = Alignment(horizontal="center")
                 else:
@@ -563,12 +615,90 @@ def actualizar_excel_historico(xlsx_path, filas):
             ws.column_dimensions[col_letter].width = max(max_len + 3, 12)
 
         ws.row_dimensions[4].height = 28
+        os.makedirs(os.path.dirname(xlsx_path) or ".", exist_ok=True)
         wb.save(xlsx_path)
         print(f"[OK] Excel generado con éxito: {xlsx_path}")
     except ImportError:
         print("[!] openpyxl no está instalado. No se pudo generar .xlsx")
     except Exception as e:
         print(f"[!] Error al generar Excel: {e}")
+
+
+def generar_informes_historicos(filas, ahora):
+    """Genera archivos Excel organizados por año y mes en la carpeta /informes para descarga y archivo permanente."""
+    meses_nombre = [
+        "", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+        "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ]
+    dir_informes = os.path.join(SCRIPT_DIR, "informes")
+    os.makedirs(dir_informes, exist_ok=True)
+
+    # Agrupar registros por Año y Año-Mes
+    por_anio = {}
+    por_mes = {}
+
+    for fecha, row in filas.items():
+        partes = fecha.split("-")
+        if len(partes) >= 2:
+            anio = partes[0]
+            mes = partes[1]
+            ym = f"{anio}-{mes}"
+            
+            por_anio.setdefault(anio, {})[fecha] = row
+            por_mes.setdefault(ym, {})[fecha] = row
+
+    indice_archivos = []
+
+    # 1. Generar informes mensuales
+    for ym in sorted(por_mes.keys(), reverse=True):
+        partes = ym.split("-")
+        anio_str, mes_str = partes[0], partes[1]
+        mes_idx = int(mes_str)
+        nombre_mes = meses_nombre[mes_idx] if mes_idx < len(meses_nombre) else mes_str
+
+        dir_anio = os.path.join(dir_informes, anio_str)
+        os.makedirs(dir_anio, exist_ok=True)
+
+        nombre_archivo = f"historico_{anio_str}_{mes_str}.xlsx"
+        path_mes_xlsx = os.path.join(dir_anio, nombre_archivo)
+        rel_path = f"informes/{anio_str}/{nombre_archivo}"
+
+        subtitulo = f"Informe Climatológico Mensual: {nombre_mes} {anio_str} | Estación {STATION_NAME} ({STATION_ID})"
+        actualizar_excel_historico(path_mes_xlsx, por_mes[ym], subtitulo=subtitulo)
+
+        indice_archivos.append({
+            "tipo": "mes",
+            "periodo": ym,
+            "etiqueta": f"{nombre_mes} {anio_str}",
+            "archivo": rel_path,
+            "dias": len(por_mes[ym])
+        })
+
+    # 2. Generar informes anuales
+    for anio in sorted(por_anio.keys(), reverse=True):
+        dir_anio = os.path.join(dir_informes, anio)
+        os.makedirs(dir_anio, exist_ok=True)
+
+        nombre_archivo = f"historico_{anio}_completo.xlsx"
+        path_anio_xlsx = os.path.join(dir_anio, nombre_archivo)
+        rel_path = f"informes/{anio}/{nombre_archivo}"
+
+        subtitulo = f"Informe Climatológico Anual: Año {anio} | Estación {STATION_NAME} ({STATION_ID})"
+        actualizar_excel_historico(path_anio_xlsx, por_anio[anio], subtitulo=subtitulo)
+
+        indice_archivos.append({
+            "tipo": "anio",
+            "periodo": anio,
+            "etiqueta": f"Año {anio} (Completo)",
+            "archivo": rel_path,
+            "dias": len(por_anio[anio])
+        })
+
+    # Guardar índice en JSON para que resumen.html pueda listar todos los archivos dinámicamente
+    path_json_indice = os.path.join(SCRIPT_DIR, "informes_disponibles.json")
+    with open(path_json_indice, "w", encoding="utf-8") as f:
+        json.dump(indice_archivos, f, indent=2, ensure_ascii=False)
+    print(f"[OK] Índice de informes generado: {path_json_indice} ({len(indice_archivos)} informes disponibles)")
 
 
 if __name__ == "__main__":

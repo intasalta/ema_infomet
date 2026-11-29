@@ -339,6 +339,7 @@
               <div class="bg-slate-50 dark:bg-slate-900/50 p-2 rounded-lg border border-slate-100 dark:border-slate-800">
                 <span class="block text-slate-400 text-[10px]">Ráfaga Máx</span>
                 <span id="val-rafaga-max-dia" class="font-bold text-red-500">-- km/h</span>
+                <span id="val-rafaga-dir-dia" class="block text-[10px] text-slate-500 font-mono mt-0.5">--</span>
               </div>
               <div class="bg-slate-50 dark:bg-slate-900/50 p-2 rounded-lg border border-slate-100 dark:border-slate-800">
                 <span class="block text-slate-400 text-[10px]">Anual</span>
@@ -718,7 +719,14 @@
         }
 
         document.getElementById('val-viento-max-dia').innerText = (ext.viento_maximo !== null ? ext.viento_maximo.toFixed(1) : '0.0') + ' km/h';
-        document.getElementById('val-rafaga-max-dia').innerText = (ext.rafaga_maxima !== null ? ext.rafaga_maxima.toFixed(1) : '0.0') + ' km/h';
+        const rafagaVal = ext.rafaga_maxima !== null ? ext.rafaga_maxima.toFixed(1) : '0.0';
+        const rafagaDir = ext.rafaga_direccion_cardinal || (ext.rafaga_direccion_grados !== null && ext.rafaga_direccion_grados !== undefined ? degToCompass(ext.rafaga_direccion_grados) : '');
+        const rafagaDeg = ext.rafaga_direccion_grados !== null && ext.rafaga_direccion_grados !== undefined ? `${ext.rafaga_direccion_grados}°` : '';
+        document.getElementById('val-rafaga-max-dia').innerText = rafagaVal + ' km/h';
+        const elRafagaDir = document.getElementById('val-rafaga-dir-dia');
+        if (elRafagaDir) {
+          elRafagaDir.innerText = rafagaDir ? `${rafagaDir} ${rafagaDeg}`.trim() : '--';
+        }
 
         // 5. Presión Barométrica (Absoluta & Relativa)
         // La estación ISALTA31 ya publica la presión absoluta de manera correcta
