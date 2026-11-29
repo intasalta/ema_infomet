@@ -52,7 +52,7 @@
             <h1 class="text-lg sm:text-xl font-bold tracking-tight">Estación Meteorológica Automática</h1>
             <span class="bg-sky-400/20 text-sky-200 text-[11px] font-semibold px-2 py-0.5 rounded-full border border-sky-300/30">infomet - ISALTA31</span>
           </div>
-          <p class="text-blue-100 text-xs font-medium">Infomet &bull; Salta, Argentina</p>
+          <p class="text-blue-100 text-xs font-medium">Infomet &bull; Parque del Bicentenario &bull; Salta, Argentina</p>
         </div>
       </div>
 
@@ -83,11 +83,7 @@
             </a>
 
             <a href="resumen.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all shadow-sm">
-              <i data-feather="bar-chart-2" class="h-3.5 w-3.5 text-amber-300"></i> Resumen Climático
-            </a>
-
-            <a href="historico_diario.xlsx" download class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all shadow-sm" title="Descargar histórico diario en formato Excel (XLSX)">
-              <i data-feather="file-text" class="h-3.5 w-3.5 text-emerald-300"></i> Datos Históricos (XLSX)
+              <i data-feather="bar-chart-2" class="h-3.5 w-3.5 text-amber-300"></i> Resumen Climático (Mes / Año)
             </a>
 
             <a href="https://www.wunderground.com/dashboard/pws/ISALTA31" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all shadow-sm">
@@ -469,6 +465,12 @@
       </div>
     </div>
 
+    <!-- BANNER DE AVISO DE CORTE DE SERVICIO O ENLACE -->
+    <div class="mt-4 p-3.5 rounded-2xl bg-amber-500/10 dark:bg-amber-500/5 border border-amber-500/30 flex items-center gap-3 text-xs text-amber-700 dark:text-amber-300">
+      <i data-feather="alert-circle" class="h-4 w-4 shrink-0 text-amber-500"></i>
+      <span>Este servicio de datos online puede interrumpirse eventualmente por cortes de energía o caídas del enlace de red local.</span>
+    </div>
+
   </main>
 
   <!-- FOOTER INSTITUCIONAL (IGUAL A EL BRETE) -->
@@ -492,7 +494,7 @@
           </div>
           <div>
             <h3 class="font-bold text-base text-slate-900 dark:text-white">¿Quiénes Somos?</h3>
-            <p class="text-[11px] text-slate-400">Infomet &bull; Salta, Argentina &bull; Estación ISALTA31</p>
+            <p class="text-[11px] text-slate-400">Infomet &bull; Parque del Bicentenario &bull; Salta, Argentina &bull; Estación ISALTA31</p>
           </div>
         </div>
         <button onclick="cerrarInfoModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400">
@@ -506,29 +508,25 @@
         </p>
 
         <p class="font-semibold text-slate-800 dark:text-slate-100 text-xs uppercase tracking-wide">
-          Características y servicios principales:
+          Servicios y áreas clave:
         </p>
 
-        <ul class="space-y-2.5 list-none pl-0">
+        <ul class="space-y-2 list-none pl-0">
           <li class="flex items-start gap-2">
             <span class="text-sky-500 font-bold">&bull;</span>
-            <div><strong>Pronósticos y alertas tempranas:</strong> Difunden reportes meteorológicos detallados y alertas oficiales (en articulación con organismos como el Servicio Meteorológico Nacional) ante fenómenos climáticos adversos.</div>
+            <div><strong>Pronósticos y alertas tempranas:</strong> Monitoreo continuo y avisos ante fenómenos climáticos adversos.</div>
           </li>
           <li class="flex items-start gap-2">
             <span class="text-sky-500 font-bold">&bull;</span>
-            <div><strong>Sistema SIME:</strong> Desarrollaron el Sistema de Información Meteorológica para Emergencias (SIME), una herramienta que integra meteorología con datos geográficos para brindar apoyo a áreas de protección civil y grupos de intervención terrestre o aérea.</div>
+            <div><strong>Sistema SIME:</strong> Soporte meteorológico y geoespacial para protección civil y emergencias.</div>
           </li>
           <li class="flex items-start gap-2">
             <span class="text-sky-500 font-bold">&bull;</span>
-            <div><strong>Sectores especializados:</strong> Ofrecen seguimiento meteorológico personalizado para operaciones aeronáuticas (apoyo al vuelo) y para la industria minera en la región.</div>
+            <div><strong>Minería y Aeronáutica:</strong> Servicios especializados de apoyo al vuelo y operaciones mineras en la región.</div>
           </li>
           <li class="flex items-start gap-2">
             <span class="text-sky-500 font-bold">&bull;</span>
-            <div><strong>Monitoreo en terreno y articulación estatal:</strong> Cuentan con estaciones meteorológicas propias (como la estación Infomet 1 en la capital salteña) y trabajan junto a organismos públicos y municipios en la prevención de riesgos climáticos durante las temporadas de verano e invierno.</div>
-          </li>
-          <li class="flex items-start gap-2">
-            <span class="text-sky-500 font-bold">&bull;</span>
-            <div><strong>Capacitación:</strong> Brindan cursos de formación en meteorología básica y aeronáutica.</div>
+            <div><strong>Red de estaciones y capacitación:</strong> Monitoreo en terreno, articulación institucional y formación técnica.</div>
           </li>
         </ul>
         
@@ -537,7 +535,7 @@
             <i data-feather="map-pin" class="h-3.5 w-3.5 text-sky-500"></i> Estación Meteorológica Infomet:
           </p>
           <p class="text-slate-600 dark:text-slate-400">
-            <strong>Ubicación:</strong> Salta Capital, Salta, Argentina.
+            <strong>Ubicación:</strong> Parque del Bicentenario, Salta Capital, Argentina.
           </p>
           <p class="text-slate-600 dark:text-slate-400">
             <strong>Elevación:</strong> 1242 msnm &bull; <strong>Coordenadas:</strong> 24.730 °S, 65.417 °W &bull; <strong>ID Wunderground:</strong> ISALTA31

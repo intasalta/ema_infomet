@@ -18,7 +18,7 @@ import csv
 # --- CONFIGURACIÓN DE LA ESTACIÓN ---
 STATION_ID = "ISALTA31"
 STATION_NAME = "Infomet"
-STATION_LOCATION = "Salta Capital, Salta - Argentina"
+STATION_LOCATION = "Parque del Bicentenario, Salta Capital - Argentina"
 STATION_LAT = -24.730
 STATION_LON = -65.417
 STATION_ALTITUDE = 1242.0  # Altitud oficial en metros sobre el nivel del mar (msnm)
