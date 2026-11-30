@@ -6111,9 +6111,9 @@
   {
     "stationID": "ISALTA31",
     "tz": "America/Argentina/Salta",
-    "obsTimeUtc": "2026-11-30T08:14:22Z",
-    "obsTimeLocal": "2026-11-30 05:14:22",
-    "epoch": 1796026462,
+    "obsTimeUtc": "2026-11-30T08:24:28Z",
+    "obsTimeLocal": "2026-11-30 05:24:28",
+    "epoch": 1796027068,
     "lat": -24.73048,
     "lon": -65.416631,
     "solarRadiationHigh": null,
