@@ -4,13 +4,13 @@
     "periodo": "2026-11",
     "etiqueta": "Noviembre 2026",
     "archivo": "informes/2026/historico_2026_11.xlsx",
-    "dias": 29
+    "dias": 30
   },
   {
     "tipo": "anio",
     "periodo": "2026",
     "etiqueta": "Año 2026 (Completo)",
     "archivo": "informes/2026/historico_2026_completo.xlsx",
-    "dias": 29
+    "dias": 30
   }
 ]
