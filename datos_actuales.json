@@ -9,33 +9,33 @@
     "longitud": -65.416631,
     "elevacion_m": 1242.0,
     "software": "Infomet - ISALTA31",
-    "actualizado_utc": "2026-12-02T13:58:13Z",
-    "actualizado_local": "2026-12-02 10:58:13",
-    "epoch": 1796219893,
-    "estado_qc": 0
+    "actualizado_utc": "2026-12-02T14:08:19Z",
+    "actualizado_local": "2026-12-02 11:08:19",
+    "epoch": 1796220499,
+    "estado_qc": 1
   },
   "clima_actual": {
-    "temperatura": 16.1,
-    "sensacion_termica": 16.1,
-    "indice_calor": 16.1,
-    "punto_rocio": 15.1,
+    "temperatura": 16.3,
+    "sensacion_termica": 16.3,
+    "indice_calor": 16.3,
+    "punto_rocio": 15.3,
     "humedad": 94.0,
-    "presion": 881.1,
-    "presion_absoluta": 881.1,
-    "presion_relativa": 1018.3,
-    "viento_velocidad": 0.0,
+    "presion": 881.5,
+    "presion_absoluta": 881.5,
+    "presion_relativa": 1018.7,
+    "viento_velocidad": 2.6,
     "viento_rafaga": 2.6,
-    "viento_direccion_grados": 0,
-    "viento_direccion_cardinal": "N",
+    "viento_direccion_grados": 315,
+    "viento_direccion_cardinal": "NW",
     "lluvia_tasa": 0.0,
-    "lluvia_hoy": 36.58,
+    "lluvia_hoy": 36.83,
     "radiacion_solar": null,
     "uv": null
   },
   "extremos_hoy": {
     "temperatura_max": 21.0,
-    "temperatura_min": 16.1,
-    "temperatura_media": 21.0,
+    "temperatura_min": 16.3,
+    "temperatura_media": 20.9,
     "humedad_max": 94.0,
     "humedad_min": 87.0,
     "presion_max": 1019.0,
@@ -48,6 +48,6 @@
     "rafaga_maxima": 36.7,
     "rafaga_direccion_grados": 90,
     "rafaga_direccion_cardinal": "E",
-    "lluvia_total": 36.58
+    "lluvia_total": 36.83
   }
 }
