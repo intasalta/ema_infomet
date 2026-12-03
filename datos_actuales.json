@@ -9,17 +9,17 @@
     "longitud": -65.416631,
     "elevacion_m": 1242.0,
     "software": "Infomet - ISALTA31",
-    "actualizado_utc": "2026-12-03T22:43:07Z",
-    "actualizado_local": "2026-12-03 19:43:07",
-    "epoch": 1796337787,
+    "actualizado_utc": "2026-12-03T22:53:13Z",
+    "actualizado_local": "2026-12-03 19:53:13",
+    "epoch": 1796338393,
     "estado_qc": 1
   },
   "clima_actual": {
     "temperatura": 13.6,
     "sensacion_termica": 13.6,
     "indice_calor": 13.6,
-    "punto_rocio": 12.5,
-    "humedad": 93.0,
+    "punto_rocio": 12.7,
+    "humedad": 94.0,
     "presion": 880.5,
     "presion_absoluta": 880.5,
     "presion_relativa": 1018.9,
@@ -28,15 +28,15 @@
     "viento_direccion_grados": 68,
     "viento_direccion_cardinal": "ENE",
     "lluvia_tasa": 0.0,
-    "lluvia_hoy": 1.02,
+    "lluvia_hoy": 1.27,
     "radiacion_solar": null,
     "uv": null
   },
   "extremos_hoy": {
-    "temperatura_max": 16.9,
+    "temperatura_max": 16.6,
     "temperatura_min": 13.6,
-    "temperatura_media": 16.8,
-    "humedad_max": 93.0,
+    "temperatura_media": 16.6,
+    "humedad_max": 94.0,
     "humedad_min": 84.0,
     "presion_max": 1019.6,
     "presion_min": 1016.6,
@@ -48,6 +48,6 @@
     "rafaga_maxima": 18.3,
     "rafaga_direccion_grados": 68,
     "rafaga_direccion_cardinal": "ENE",
-    "lluvia_total": 1.02
+    "lluvia_total": 1.27
   }
 }
