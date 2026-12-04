@@ -9,9 +9,9 @@
     "longitud": -65.416631,
     "elevacion_m": 1242.0,
     "software": "Infomet - ISALTA31",
-    "actualizado_utc": "2026-12-04T10:35:58Z",
-    "actualizado_local": "2026-12-04 07:35:58",
-    "epoch": 1796380558,
+    "actualizado_utc": "2026-12-04T10:46:04Z",
+    "actualizado_local": "2026-12-04 07:46:04",
+    "epoch": 1796381164,
     "estado_qc": 1
   },
   "clima_actual": {
@@ -23,8 +23,8 @@
     "presion": 881.1,
     "presion_absoluta": 881.1,
     "presion_relativa": 1019.8,
-    "viento_velocidad": 6.1,
-    "viento_rafaga": 6.1,
+    "viento_velocidad": 2.6,
+    "viento_rafaga": 3.5,
     "viento_direccion_grados": 23,
     "viento_direccion_cardinal": "NNE",
     "lluvia_tasa": 0.0,
