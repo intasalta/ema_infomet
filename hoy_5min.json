@@ -3610,5 +3610,48 @@
       "pressureAbs": 868.6,
       "pressureRel": 997.3
     }
+  },
+  {
+    "stationID": "ISALTA31",
+    "tz": "America/Argentina/Salta",
+    "obsTimeUtc": "2026-12-06T17:20:30Z",
+    "obsTimeLocal": "2026-12-06 14:20:30",
+    "epoch": 1796577630,
+    "lat": -24.73048,
+    "lon": -65.416631,
+    "solarRadiationHigh": null,
+    "uvHigh": null,
+    "winddirAvg": 135,
+    "humidityHigh": 47.0,
+    "humidityLow": 47.0,
+    "humidityAvg": 47.0,
+    "qcStatus": 1,
+    "metric": {
+      "tempHigh": 30.2,
+      "tempLow": 30.2,
+      "tempAvg": 30.2,
+      "windspeedHigh": 18.3,
+      "windspeedLow": 18.3,
+      "windspeedAvg": 18.3,
+      "windgustHigh": 18.3,
+      "windgustLow": 18.3,
+      "windgustAvg": 18.3,
+      "dewptHigh": 17.6,
+      "dewptLow": 17.6,
+      "dewptAvg": 17.6,
+      "windchillHigh": 30.2,
+      "windchillLow": 30.2,
+      "windchillAvg": 30.2,
+      "heatindexHigh": 30.9,
+      "heatindexLow": 30.9,
+      "heatindexAvg": 30.9,
+      "pressureMax": 868.27,
+      "pressureMin": 868.27,
+      "pressureTrend": null,
+      "precipRate": 0.0,
+      "precipTotal": 0.0,
+      "pressureAbs": 868.3,
+      "pressureRel": 996.9
+    }
   }
 ]
