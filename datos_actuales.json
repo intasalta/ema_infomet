@@ -44,10 +44,10 @@
     "presion_rel_min": 997.3,
     "presion_abs_max": 872.0,
     "presion_abs_min": 868.6,
-    "viento_maximo": 13.4,
+    "viento_maximo": 17.2,
     "rafaga_maxima": 18.3,
-    "rafaga_direccion_grados": 23,
-    "rafaga_direccion_cardinal": "NNE",
+    "rafaga_direccion_grados": 68,
+    "rafaga_direccion_cardinal": "ENE",
     "lluvia_total": 0.0
   }
 }
