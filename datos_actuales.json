@@ -3,7 +3,7 @@
     "id": "ISALTA31",
     "nombre": "Infomet",
     "ubicacion": "Parque del Bicentenario, Salta Capital - Argentina",
-    "barrio": "Salta",
+    "barrio": "Salta Capital",
     "pais": "AR",
     "latitud": -24.73048,
     "longitud": -65.416631,
@@ -35,7 +35,7 @@
   "extremos_hoy": {
     "temperatura_max": 27.1,
     "temperatura_min": 19.1,
-    "temperatura_media": 19.1,
+    "temperatura_media": 19.2,
     "humedad_max": 92.0,
     "humedad_min": 58.0,
     "presion_max": 1007.1,
