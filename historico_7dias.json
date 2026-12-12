@@ -6111,9 +6111,9 @@
   {
     "stationID": "ISALTA31",
     "tz": "America/Argentina/Salta",
-    "obsTimeUtc": "2026-12-12T09:45:30Z",
-    "obsTimeLocal": "2026-12-12 06:45:30",
-    "epoch": 1797068730,
+    "obsTimeUtc": "2026-12-12T09:55:36Z",
+    "obsTimeLocal": "2026-12-12 06:55:36",
+    "epoch": 1797069336,
     "lat": -24.73048,
     "lon": -65.416631,
     "solarRadiationHigh": null,
@@ -6144,7 +6144,7 @@
       "heatindexAvg": 18.2,
       "pressureMax": 869.96,
       "pressureMin": 868.95,
-      "pressureTrend": 1.51,
+      "pressureTrend": 1.21,
       "precipRate": 0.0,
       "precipTotal": 0.25
     }
