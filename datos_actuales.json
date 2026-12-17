@@ -9,9 +9,9 @@
     "longitud": -65.416631,
     "elevacion_m": 1242.0,
     "software": "Infomet - ISALTA31",
-    "actualizado_utc": "2026-12-17T06:47:48Z",
-    "actualizado_local": "2026-12-17 03:47:48",
-    "epoch": 1797490068,
+    "actualizado_utc": "2026-12-17T06:57:55Z",
+    "actualizado_local": "2026-12-17 03:57:55",
+    "epoch": 1797490675,
     "estado_qc": 1
   },
   "clima_actual": {
@@ -35,7 +35,7 @@
   "extremos_hoy": {
     "temperatura_max": 19.4,
     "temperatura_min": 16.6,
-    "temperatura_media": 18.8,
+    "temperatura_media": 19.4,
     "humedad_max": 86.0,
     "humedad_min": 79.0,
     "presion_max": 1008.6,
