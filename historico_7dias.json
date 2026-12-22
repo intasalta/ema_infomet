@@ -3569,9 +3569,9 @@
   {
     "stationID": "ISALTA31",
     "tz": "America/Argentina/Salta",
-    "obsTimeUtc": "2026-12-22T06:27:52Z",
-    "obsTimeLocal": "2026-12-22 03:27:52",
-    "epoch": 1797920872,
+    "obsTimeUtc": "2026-12-22T06:48:04Z",
+    "obsTimeLocal": "2026-12-22 03:48:04",
+    "epoch": 1797922084,
     "lat": -24.73048,
     "lon": -65.416631,
     "solarRadiationHigh": null,
@@ -3579,7 +3579,7 @@
     "winddirAvg": 293,
     "humidityHigh": 91.0,
     "humidityLow": 90.0,
-    "humidityAvg": 90.7,
+    "humidityAvg": 90.8,
     "qcStatus": 1,
     "metric": {
       "tempHigh": 21.8,
