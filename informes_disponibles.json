@@ -4,7 +4,7 @@
     "periodo": "2027-01",
     "etiqueta": "Enero 2027",
     "archivo": "informes/2027/historico_2027_01.xlsx",
-    "dias": 1
+    "dias": 2
   },
   {
     "tipo": "mes",
@@ -25,7 +25,7 @@
     "periodo": "2027",
     "etiqueta": "Año 2027 (Completo)",
     "archivo": "informes/2027/historico_2027_completo.xlsx",
-    "dias": 1
+    "dias": 2
   },
   {
     "tipo": "anio",
